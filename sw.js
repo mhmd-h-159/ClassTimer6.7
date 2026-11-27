@@ -1,5 +1,5 @@
 /* Service Worker - Smart Class Timer (iOS 12 Safari Offline Support) */
-var CACHE_NAME = 'smart-class-timer-ios12-v6-7';
+var CACHE_NAME = 'smart-class-timer-ios12-v6-8';
 var ASSETS_TO_CACHE = [
     './',
     './index.html',
