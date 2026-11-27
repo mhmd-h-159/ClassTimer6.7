@@ -962,15 +962,36 @@
         }
 
         /* =========================================================
-           وضع التركيز الفائق (Focus Mode):
-           رفع الهدف أعلى دائرة الوقت بالكامل بدون اقتصاص، وإخفاء كافة المشتتات
+           وضع التركيز الفائق للآيباد (Focus Mode v2):
+           دائرة الساعة + مؤقت المرحلة الكبير في الأعلى + بطاقة الهدف وسير الدرس العملاقة في الأسفل بدون شريط سفلي
            ========================================================= */
+        .focus-only-el {
+            display: none !important;
+        }
+
+        body.focus-mode {
+            padding: 12px 16px;
+        }
+
+        body.focus-mode .app-shell {
+            max-width: 100%;
+            min-height: calc(100vh - 24px);
+        }
+
         body.focus-mode .presets-card,
         body.focus-mode .brand-box,
         body.focus-mode .strategies-quick-bar,
         body.focus-mode .stealth-footer,
         body.focus-mode .stats-grid,
         body.focus-mode .focus-hide-btn,
+        body.focus-mode #fullScreenBtn,
+        body.focus-mode #topPhaseBanner,
+        body.focus-mode .primary-controls,
+        body.focus-mode #phasesContainer,
+        body.focus-mode #currentPhaseTimeLeft,
+        body.focus-mode #liveClockSep,
+        body.focus-mode #liveClockDisplay,
+        body.focus-mode .assistant-top-bar,
         body.focus-mode #assistantSubjectsBar,
         body.focus-mode #assistantMetaStrip,
         body.focus-mode #assistantControlsGroup,
@@ -978,112 +999,301 @@
             display: none !important;
         }
 
+        body.focus-mode .focus-only-el {
+            display: inline-flex !important;
+        }
+
+        body.focus-mode .focus-only-block {
+            display: block !important;
+        }
+
+        body.focus-mode .focus-only-flex {
+            display: flex !important;
+        }
+
+        /* 1. الشريط العلوي المختصر في وضع التركيز */
         body.focus-mode .top-header {
-            background: rgba(19, 27, 46, 0.65);
-            border-color: rgba(35, 48, 74, 0.5);
-            padding: 6px 10px;
-            justify-content: flex-end;
+            background-color: #131b2e;
+            border: 1.5px solid #23304a;
+            border-radius: 14px;
+            padding: 8px 14px;
+            justify-content: space-between;
+            flex-wrap: nowrap;
         }
 
-        body.focus-mode .top-phase-banner {
-            max-width: 100%;
-            padding: 12px 16px;
-            background: linear-gradient(145deg, #0f172a, #16223b);
-            border-width: 2px;
-            border-color: rgba(16, 185, 129, 0.55);
-            border-radius: 16px;
+        .focus-hdr-lesson {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #7dd3fc;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            flex: 1;
+            margin-left: 10px;
+            text-align: right;
         }
 
-        body.focus-mode .top-phase-title {
-            font-size: 1.34rem;
-            font-size: clamp(1.08rem, 2.8vw, 1.48rem);
-            font-weight: 900;
-            line-height: 1.5;
-            white-space: normal;
-            overflow: visible;
-            text-overflow: clip;
+        .focus-hdr-clock {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #cbd5e1;
+            background-color: #090d16;
+            border: 1px solid #334155;
+            padding: 5px 11px;
+            border-radius: 10px;
+            white-space: nowrap;
+        }
+
+        .focus-hdr-pause {
+            font-size: 1.0rem;
+            font-weight: 800;
+            color: #ffffff;
+            background-color: #059669;
+            padding: 5px 14px;
+            border-radius: 10px;
+            white-space: nowrap;
+        }
+
+        .focus-hdr-pause.running {
+            background-color: #d97706;
+        }
+
+        body.focus-mode #focusModeBtn {
+            font-size: 0.98rem;
+            padding: 5px 13px;
+        }
+
+        /* 2. تخطيط عمودي بعرض الشاشة الكامل في وضع التركيز (على الوضع العمودي) */
+        body.focus-mode .workspace-grid {
+            flex-direction: column !important;
+            align-items: stretch;
+            flex: 1;
+        }
+
+        body.focus-mode .timer-column {
+            flex: 0 0 auto;
+            width: 100%;
+            background-color: #131b2e;
+            border: 2px solid #23304a;
+            border-radius: 22px;
+            padding: 14px 20px;
+            align-items: stretch;
+        }
+
+        .timer-hero-row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        body.focus-mode .timer-hero-row {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            margin-bottom: 12px;
         }
 
         body.focus-mode .ring-wrapper {
-            width: 316px;
-            width: clamp(225px, 40vmin, 365px);
-            height: 316px;
-            height: clamp(225px, 40vmin, 365px);
+            width: 248px;
+            height: 248px;
+            flex-shrink: 0;
         }
 
         body.focus-mode .main-digits {
-            font-size: 5.00rem;
-            font-size: clamp(3.5rem, 10vmin, 5.8rem);
+            font-size: 3.9rem;
+            letter-spacing: -1px;
         }
 
-        body.focus-mode .phase-subtimer {
-            font-size: 1.00rem;
-            font-size: clamp(0.85rem, 2.2vmin, 1.08rem);
-            padding: 5px 14px;
+        body.focus-mode .timer-status-label {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-top: 2px;
+            margin-bottom: 6px;
+        }
+
+        body.focus-mode .percent-pill {
+            font-size: 0.9rem;
+            padding: 3px 14px;
+            border-radius: 999px;
+        }
+
+        /* عمود مؤقت المرحلة الكبير بجانب دائرة الساعة */
+        .focus-side-panel {
+            flex: 1;
+            padding-right: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: center;
+            text-align: right;
+        }
+
+        .focus-phase-pill {
+            align-self: flex-start;
+            background-color: #0d2b26;
+            border: 1.5px solid #10b981;
+            color: #6ee7b7;
+            font-size: 1.12rem;
+            font-weight: 800;
+            padding: 4px 16px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .focus-phase-timer-card {
+            background-color: #0b1222;
+            border: 2.5px solid #38bdf8;
+            border-radius: 18px;
+            padding: 12px 18px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .focus-phase-timer-lbl {
+            font-size: 1.18rem;
+            font-weight: 800;
+            color: #7dd3fc;
+            margin-bottom: 2px;
+        }
+
+        .focus-phase-timer-val {
+            font-size: 3.85rem;
+            font-weight: 900;
+            line-height: 1.05;
+            color: #38bdf8;
+        }
+
+        .focus-schedule-line {
+            font-size: 1.0rem;
+            font-weight: 700;
+            color: #94a3b8;
+            text-align: center;
+        }
+
+        /* شريط التقدم الملون في أسفل بطاقة المؤقت بوضع التركيز */
+        .focus-progress-track {
+            width: 100%;
+            height: 20px;
+            background-color: #090d16;
+            border: 1.5px solid #23304a;
+            border-radius: 999px;
+            overflow: hidden;
+            display: flex;
+            padding: 3px;
+        }
+
+        /* 3. بطاقة الهدف وسير الدرس العملاقة التي تملأ كامل النصف السفلي */
+        body.focus-mode .details-column {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
         }
 
         body.focus-mode .lesson-assistant-card {
+            display: flex !important;
             flex: 1;
             justify-content: center;
-            padding: 18px 20px;
-            gap: 14px;
-            border-width: 2px;
-            border-color: rgba(56, 189, 248, 0.55);
-            background: linear-gradient(145deg, #131e36, #0b1120);
-        }
-
-        body.focus-mode .assistant-top-bar {
-            border-bottom: 1px solid rgba(56, 189, 248, 0.25);
-            padding-bottom: 10px;
-        }
-
-        body.focus-mode .assistant-lesson-badge {
-            font-size: 1.23rem;
-            font-size: clamp(1.0rem, 2.6vw, 1.35rem);
-            color: #7dd3fc;
+            padding: 20px 22px;
+            border-width: 2.5px;
+            border-color: #10b981;
+            border-radius: 22px;
+            background: #111a2e;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
         }
 
         body.focus-mode .assistant-step-title {
-            font-size: 1.56rem;
-            font-size: clamp(1.22rem, 3.4vw, 1.75rem);
+            font-size: 2.15rem;
             font-weight: 900;
             color: #ffffff;
-            line-height: 1.55;
-            background: rgba(16, 185, 129, 0.12);
-            border-right: 5px solid #10b981;
-            padding: 12px 16px;
-            border-radius: 10px;
+            line-height: 1.38;
+            background-color: #13282b;
+            border-right: 8px solid #10b981;
+            padding: 14px 18px;
+            border-radius: 16px;
             white-space: normal;
             overflow: visible;
+            margin-bottom: 14px;
         }
 
         body.focus-mode .assistant-flow-box {
-            font-size: 1.24rem;
-            font-size: clamp(1.02rem, 2.6vw, 1.36rem);
+            font-size: 1.78rem;
             color: #f1f5f9;
-            font-weight: 600;
-            border-right: 4px solid #38bdf8;
-            padding: 12px 14px;
-            line-height: 1.65;
-            background-color: rgba(15, 23, 42, 0.9);
+            font-weight: 700;
+            border-right: 7px solid #38bdf8;
+            padding: 16px 18px;
+            line-height: 1.48;
+            background-color: #0b1222;
+            border-radius: 16px;
+            margin-bottom: 14px;
         }
 
         body.focus-mode .assistant-eval-box {
-            font-size: 1.18rem;
-            font-size: clamp(0.98rem, 2.4vw, 1.28rem);
-            padding: 10px 14px;
-            border-width: 2px;
-            line-height: 1.55;
+            font-size: 1.52rem;
+            padding: 14px 18px;
+            border: 2.5px dashed #d97706;
+            background-color: #211c14;
+            color: #fde68a;
+            border-radius: 16px;
+            line-height: 1.42;
+            font-weight: 800;
         }
 
-        body.focus-mode .phases-legend {
-            font-size: 0.96rem;
-            font-size: clamp(0.84rem, 2vw, 1.02rem);
+        /* ضبط تلقائي للشاشات الصغيرة (الهواتف) في وضع التركيز */
+        @media (max-width: 560px) {
+            body.focus-mode .timer-hero-row {
+                flex-direction: column;
+            }
+            body.focus-mode .focus-side-panel {
+                padding-right: 0;
+                margin-top: 10px;
+                width: 100%;
+            }
+            body.focus-mode .ring-wrapper {
+                width: 195px;
+                height: 195px;
+            }
+            body.focus-mode .main-digits {
+                font-size: 3.0rem;
+            }
+            body.focus-mode .focus-phase-timer-val {
+                font-size: 2.6rem;
+            }
+            body.focus-mode .assistant-step-title {
+                font-size: 1.45rem;
+            }
+            body.focus-mode .assistant-flow-box {
+                font-size: 1.2rem;
+            }
+            body.focus-mode .assistant-eval-box {
+                font-size: 1.1rem;
+            }
         }
 
-        body.focus-mode .legend-item {
-            padding: 6px 12px;
-            white-space: normal;
+        /* ضبط تلقائي للآيباد في الوضع الأفقي (بالعرض) أثناء وضع التركيز */
+        @media (orientation: landscape) and (min-width: 820px) {
+            body.focus-mode .workspace-grid {
+                flex-direction: row !important;
+            }
+            body.focus-mode .timer-column {
+                flex: 0 0 38%;
+                justify-content: space-between;
+            }
+            body.focus-mode .timer-hero-row {
+                flex-direction: column;
+            }
+            body.focus-mode .focus-side-panel {
+                padding-right: 0;
+                margin-top: 12px;
+                width: 100%;
+            }
+            body.focus-mode .details-column {
+                flex: 1;
+                margin-right: 16px;
+            }
         }
 
         /* =========================================================
@@ -1257,7 +1467,12 @@
                 <h1 class="app-title">مؤقت الحصة الذكي</h1>
             </div>
 
+            <!-- عنوان الدرس المختصر في الشريط العلوي أثناء وضع التركيز -->
+            <div id="focusHeaderLessonTitle" class="focus-only-el focus-hdr-lesson">مؤقت الحصة الذكي</div>
+
             <div class="header-actions">
+                <span id="focusHeaderClock" class="focus-only-el focus-hdr-clock tabular-nums">08:00</span>
+                <button id="focusHeaderPauseBtn" onclick="toggleTimer()" class="focus-only-el focus-hdr-pause" title="تشغيل أو إيقاف المؤقت">بدء</button>
                 <button id="wakeLockBtn" onclick="toggleWakeLockManual()" class="hdr-btn btn-emerald focus-hide-btn" title="إبقاء الشاشة مضيئة دائماً">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <circle cx="12" cy="12" r="4"></circle>
@@ -1342,43 +1557,58 @@
                     </div>
                 </div>
 
-                <div class="ring-wrapper">
-                    <svg class="ring-svg" viewBox="0 0 320 320">
-                        <circle cx="160" cy="160" r="142" fill="transparent" stroke="#1e293b" stroke-width="15"></circle>
-                        <circle
-                            id="progressRing"
-                            class="progress-ring__circle"
-                            cx="160" cy="160" r="142"
-                            fill="transparent"
-                            stroke="#10b981"
-                            stroke-width="15"
-                            stroke-linecap="round"
-                            stroke-dasharray="892.21"
-                            stroke-dashoffset="0"
-                        ></circle>
-                    </svg>
+                <div class="timer-hero-row">
+                    <div class="ring-wrapper">
+                        <svg class="ring-svg" viewBox="0 0 320 320">
+                            <circle cx="160" cy="160" r="142" fill="transparent" stroke="#1e293b" stroke-width="15"></circle>
+                            <circle
+                                id="progressRing"
+                                class="progress-ring__circle"
+                                cx="160" cy="160" r="142"
+                                fill="transparent"
+                                stroke="#10b981"
+                                stroke-width="15"
+                                stroke-linecap="round"
+                                stroke-dasharray="892.21"
+                                stroke-dashoffset="0"
+                            ></circle>
+                        </svg>
 
-                    <div class="ring-inner-content">
-                        <div id="currentPhaseTimeLeft" class="phase-subtimer tabular-nums">
-                            متبقي للمرحلة: 05:00
-                        </div>
+                        <div class="ring-inner-content">
+                            <div id="currentPhaseTimeLeft" class="phase-subtimer tabular-nums">
+                                متبقي للمرحلة: 05:00
+                            </div>
 
-                        <div id="remainingTimeDisplay" class="main-digits tabular-nums">
-                            40:00
-                        </div>
+                            <div id="remainingTimeDisplay" class="main-digits tabular-nums">
+                                40:00
+                            </div>
 
-                        <div id="statusLabel" class="timer-status-label">
-                            الوقت المتبقي للحصة
-                        </div>
+                            <div id="statusLabel" class="timer-status-label">
+                                الوقت المتبقي للحصة
+                            </div>
 
-                        <div class="percent-pill">
-                            <span style="color:#94a3b8;">المنقضي:</span>
-                            <span id="percentageDisplay" class="tabular-nums" style="font-weight:800; color:#10b981;">0%</span>
-                            <span style="color:#334155;">|</span>
-                            <span id="liveClockDisplay" class="tabular-nums" style="color:#7dd3fc; font-weight:700;">08:00:00</span>
+                            <div class="percent-pill">
+                                <span style="color:#94a3b8;">المنقضي:</span>
+                                <span id="percentageDisplay" class="tabular-nums" style="font-weight:800; color:#10b981;">0%</span>
+                                <span id="liveClockSep" style="color:#334155;">|</span>
+                                <span id="liveClockDisplay" class="tabular-nums" style="color:#7dd3fc; font-weight:700;">08:00:00</span>
+                            </div>
                         </div>
                     </div>
+
+                    <!-- لوحة مؤقت المرحلة الضخمة (تظهر بجانب الدائرة في وضع التركيز فقط) -->
+                    <div class="focus-only-el focus-side-panel">
+                        <div id="focusPhaseCounterPill" class="focus-phase-pill">المرحلة 1 من 4 • 5 دقيقة</div>
+                        <div class="focus-phase-timer-card">
+                            <div class="focus-phase-timer-lbl">متبقي للمرحلة الحالية</div>
+                            <div id="focusPhaseTimeLeft" class="focus-phase-timer-val tabular-nums">05:00</div>
+                        </div>
+                        <div id="focusScheduleStatusLine" class="focus-schedule-line">الوقت المتبقي للحصة</div>
+                    </div>
                 </div>
+
+                <!-- شريط التقدم الملون في أسفل بطاقة المؤقت (لوضع التركيز) -->
+                <div id="focusProgressTrack" class="focus-only-flex focus-progress-track"></div>
 
                 <!-- أزرار التحكم الأساسية -->
                 <div class="primary-controls">
@@ -3121,10 +3351,12 @@
 
         function updateLessonAssistantCard(activePhaseIdx) {
             var card = document.getElementById('lessonAssistantCard');
-            if (!card || activePrepLessonIndex < 0 || !lessonPhases[activePhaseIdx]) return;
+            if (!card || !lessonPhases[activePhaseIdx]) return;
 
+            var isFocusNow = document.getElementById('appBody').classList.contains('focus-mode');
             var phase = lessonPhases[activePhaseIdx];
-            if (!phase.fullGoal && !phase.flow && !phase.eval) {
+
+            if (!isFocusNow && (activePrepLessonIndex < 0 || (!phase.fullGoal && !phase.flow && !phase.eval))) {
                 card.classList.add('hidden');
                 return;
             }
@@ -3135,11 +3367,15 @@
             var evalEl = document.getElementById('assistantCurrentEval');
 
             if (goalEl) {
-                goalEl.textContent = '🎯 ' + (phase.fullGoal || phase.title) + ' (' + phase.minutes + ' د)';
+                goalEl.textContent = (isFocusNow ? '' : '🎯 ') + (phase.fullGoal || phase.title) + ' (' + phase.minutes + ' د)';
             }
             if (flowEl) {
                 if (phase.flow) {
-                    flowEl.textContent = '🛠️ سير الدرس والأنشطة: ' + phase.flow;
+                    if (isFocusNow) {
+                        flowEl.innerHTML = '<div style="font-size:1.15rem; font-weight:800; color:#7dd3fc; margin-bottom:4px;">سير الدرس والأنشطة:</div><div>' + phase.flow + '</div>';
+                    } else {
+                        flowEl.textContent = '🛠️ سير الدرس والأنشطة: ' + phase.flow;
+                    }
                     flowEl.classList.remove('hidden');
                 } else {
                     flowEl.classList.add('hidden');
@@ -3147,7 +3383,7 @@
             }
             if (evalEl) {
                 if (phase.eval) {
-                    evalEl.textContent = '❓ التقويم المرحلي: ' + phase.eval;
+                    evalEl.textContent = (isFocusNow ? 'التقويم المرحلي: ' : '❓ التقويم المرحلي: ') + phase.eval;
                     evalEl.classList.remove('hidden');
                 } else {
                     evalEl.classList.add('hidden');
@@ -3743,6 +3979,8 @@
             document.getElementById('playIcon').classList.add('hidden');
             document.getElementById('pauseIcon').classList.remove('hidden');
             document.getElementById('startPauseText').textContent = 'إيقاف مؤقت';
+            var fpBtn1 = document.getElementById('focusHeaderPauseBtn');
+            if (fpBtn1) { fpBtn1.classList.add('running'); fpBtn1.textContent = 'إيقاف'; }
             document.getElementById('statusLabel').textContent = 'الحصة جارية الآن...';
 
             if (timerInterval) clearInterval(timerInterval);
@@ -3761,6 +3999,8 @@
             document.getElementById('playIcon').classList.remove('hidden');
             document.getElementById('pauseIcon').classList.add('hidden');
             document.getElementById('startPauseText').textContent = 'استئناف الحصة';
+            var fpBtn2 = document.getElementById('focusHeaderPauseBtn');
+            if (fpBtn2) { fpBtn2.classList.remove('running'); fpBtn2.textContent = 'بدء'; }
             document.getElementById('statusLabel').textContent = 'المؤقت متوقف مؤقتاً';
         }
 
@@ -3918,6 +4158,8 @@
             var clockStr = formatClockTimeNow();
             var liveClockEl = document.getElementById('liveClockDisplay');
             if (liveClockEl) liveClockEl.textContent = clockStr;
+            var focusClockEl = document.getElementById('focusHeaderClock');
+            if (focusClockEl) focusClockEl.textContent = clockStr.substring(0, 5);
             var modalClockEl = document.getElementById('modalLiveClock');
             if (modalClockEl) modalClockEl.textContent = clockStr;
 
@@ -4803,6 +5045,26 @@
                     '<span>' + fullText + ' (' + ph.minutes + ' د)</span>';
                 labelsEl.appendChild(lbl);
             }
+
+            var focusTrack = document.getElementById('focusProgressTrack');
+            if (focusTrack) {
+                focusTrack.innerHTML = '';
+                for (var f = 0; f < lessonPhases.length; f++) {
+                    var fPh = lessonPhases[f];
+                    var fPal = PHASE_PALETTE[f % PHASE_PALETTE.length];
+                    var fPct = ((fPh.minutes / sumMins) * 100).toFixed(2);
+                    var fSeg = document.createElement('div');
+                    fSeg.className = 'phase-segment';
+                    fSeg.style.width = fPct + '%';
+                    fSeg.style.marginLeft = (f < lessonPhases.length - 1) ? '4px' : '0';
+                    var fFill = document.createElement('div');
+                    fFill.id = 'focusPhaseSegFill_' + f;
+                    fFill.className = 'phase-segment-fill';
+                    fFill.style.backgroundColor = fPal.hex;
+                    fSeg.appendChild(fFill);
+                    focusTrack.appendChild(fSeg);
+                }
+            }
         }
 
         var lastNotifiedPhaseIdx = 0;
@@ -4857,19 +5119,23 @@
                     var endS = accSec + phDurSec;
 
                     var fillBar = document.getElementById('phaseSegFill_' + k);
+                    var focusFillBar = document.getElementById('focusPhaseSegFill_' + k);
                     var legItem = document.getElementById('phaseLegendItem_' + k);
 
                     if (elapsedSeconds >= endS) {
                         if (fillBar) fillBar.style.width = '100%';
+                        if (focusFillBar) focusFillBar.style.width = '100%';
                         if (legItem) legItem.classList.remove('active-phase-item');
                     } else if (elapsedSeconds >= startS && elapsedSeconds < endS) {
                         activeIdx = k;
                         phaseLeftSec = Math.max(0, endS - elapsedSeconds);
                         var segPct = phDurSec > 0 ? Math.min(100, ((elapsedSeconds - startS) / phDurSec) * 100) : 0;
                         if (fillBar) fillBar.style.width = segPct + '%';
+                        if (focusFillBar) focusFillBar.style.width = segPct + '%';
                         if (legItem) legItem.classList.add('active-phase-item');
                     } else {
                         if (fillBar) fillBar.style.width = '0%';
+                        if (focusFillBar) focusFillBar.style.width = '0%';
                         if (legItem) legItem.classList.remove('active-phase-item');
                     }
 
@@ -4899,6 +5165,46 @@
                 }
                 if (subTimerEl) {
                     subTimerEl.textContent = 'متبقي للمرحلة: ' + formatMMSS(phaseLeftSec);
+                }
+
+                var focusPhaseTimeEl = document.getElementById('focusPhaseTimeLeft');
+                if (focusPhaseTimeEl) {
+                    focusPhaseTimeEl.textContent = formatMMSS(phaseLeftSec);
+                }
+
+                var focusCounterEl = document.getElementById('focusPhaseCounterPill');
+                if (focusCounterEl && lessonPhases[activeIdx]) {
+                    focusCounterEl.textContent = 'المرحلة ' + (activeIdx + 1) + ' من ' + lessonPhases.length + ' • ' + lessonPhases[activeIdx].minutes + ' دقيقة';
+                }
+
+                var focusStatusLine = document.getElementById('focusScheduleStatusLine');
+                var statusLblEl = document.getElementById('statusLabel');
+                if (focusStatusLine && statusLblEl) {
+                    focusStatusLine.textContent = statusLblEl.textContent;
+                }
+
+                var focusHdrTitle = document.getElementById('focusHeaderLessonTitle');
+                if (focusHdrTitle) {
+                    if (activePrepLessonIndex >= 0 && importedPrepLessons && importedPrepLessons[activePrepLessonIndex]) {
+                        var cp = importedPrepLessons[activePrepLessonIndex];
+                        var sT = getVal(cp.subject, '');
+                        var tT = getVal(cp.title, '');
+                        var pN = cp.periodNum || getVal(cp.period, '');
+                        focusHdrTitle.textContent = (sT ? sT + ' • ' : '') + tT + (pN ? ' (ح' + pN + ')' : '');
+                    } else {
+                        focusHdrTitle.textContent = 'مؤقت الحصة الدراسية الذكي';
+                    }
+                }
+
+                var focusPauseBtn = document.getElementById('focusHeaderPauseBtn');
+                if (focusPauseBtn) {
+                    if (isRunning) {
+                        focusPauseBtn.classList.add('running');
+                        focusPauseBtn.textContent = 'إيقاف';
+                    } else {
+                        focusPauseBtn.classList.remove('running');
+                        focusPauseBtn.textContent = 'بدء';
+                    }
                 }
 
                 updateLessonAssistantCard(activeIdx);
