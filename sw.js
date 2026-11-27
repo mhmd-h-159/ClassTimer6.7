@@ -1,5 +1,5 @@
-/* Service Worker - Smart Class Timer (iOS 12 Safari Offline Support) */
-var CACHE_NAME = 'smart-class-timer-ios12-v6-8';
+/* Service Worker - Smart Class Timer (iOS 12 Safari Offline Support - Network-First v7-0) */
+var CACHE_NAME = 'smart-class-timer-ios12-v7-0';
 var ASSETS_TO_CACHE = [
     './',
     './index.html',
@@ -34,26 +34,26 @@ self.addEventListener('activate', function(event) {
     );
 });
 
+/* Network-First: يسحب أي تحديث جديد فوراً عند توفر الإنترنت، ويعمل أوفلاين تلقائياً من الذاكرة المخبأة عند انقطاعه */
 self.addEventListener('fetch', function(event) {
     if (event.request.method !== 'GET') {
         return;
     }
 
     event.respondWith(
-        caches.match(event.request).then(function(cachedResponse) {
-            if (cachedResponse) {
-                return cachedResponse;
-            }
-            return fetch(event.request).then(function(networkResponse) {
-                if (!networkResponse || networkResponse.status !== 200 || networkResponse.type !== 'basic') {
-                    return networkResponse;
-                }
+        fetch(event.request).then(function(networkResponse) {
+            if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
                 var responseToCache = networkResponse.clone();
                 caches.open(CACHE_NAME).then(function(cache) {
                     cache.put(event.request, responseToCache);
                 });
-                return networkResponse;
-            }).catch(function() {
+            }
+            return networkResponse;
+        }).catch(function() {
+            return caches.match(event.request).then(function(cachedResponse) {
+                if (cachedResponse) {
+                    return cachedResponse;
+                }
                 if (event.request.mode === 'navigate') {
                     return caches.match('./index.html');
                 }
